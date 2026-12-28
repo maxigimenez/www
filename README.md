@@ -1,53 +1,66 @@
-# Maxi Gimenez’s blog
+# maxigimenez.xyz
 
-The homepage is the complete index, newest post first, with a one-line role and profile links below. `/blog` permanently redirects to `/`. Each article keeps its `/blog/<slug>` URL. The layout uses sans-serif type and full-color photos.
+Maxi Gimenez’s blog, live at [www.maxigimenez.xyz](https://www.maxigimenez.xyz). Built with Next.js, Tailwind CSS and Markdown files, and deployed on Vercel.
+
+The homepage lists every post, newest first. Each post lives at `/blog/<slug>`.
 
 ## Run locally
 
-Use Node from `.nvmrc` and the pnpm version pinned in `package.json`.
+Use the Node version in `.nvmrc` and the pnpm version pinned in `package.json`.
 
 ```sh
 nvm use
-pnpm install --frozen-lockfile
-pnpm dev --hostname 127.0.0.1
+pnpm install
+pnpm dev
 ```
 
-For a production preview:
+Then open http://localhost:3000.
+
+Before opening a pull request:
 
 ```sh
-pnpm build
-pnpm typecheck
 pnpm lint
-pnpm start --hostname 127.0.0.1
+pnpm typecheck
+pnpm build
 ```
 
-## Search and sharing
-
-The site URL, title and description live in `lib/site.ts`. Page metadata, share images, `sitemap.xml` and `robots.txt` are generated at build time, so new posts are included automatically. Share images are drawn in `lib/og.tsx`. A post’s `title` and `excerpt` become its search title and description.
+`pnpm start` serves the finished build.
 
 ## Publish a post
 
-Add `content/blog/<slug>.md`. Keep the filename stable so existing links continue to work. Next.js builds the pages from Markdown using `gray-matter` and `react-markdown`.
+Add `content/blog/<slug>.md`. The filename becomes the URL, so don’t rename it after publishing.
 
 ```md
 ---
 title: 'A weekend on the trail'
 date: '2026-03-05'
-excerpt: 'A short walk above the lake.'
+excerpt: 'We followed the ridge above the lake for two days, and learned to pack less.'
 readingTime: '3 min read'
-coverImage: lake.jpg
+coverImage: 'lake.jpg'
 coverAlt: 'Morning fog over the lake'
 ---
 
 We set out before sunrise.
 
 ![A tent by the lake at dawn](/blog/camp.jpg)
-
-By noon the fog had lifted.
-
-![The trail winding up the ridge](/blog/trail.webp)
 ```
 
-Put image files in `public/blog/`. For a cover, use its filename in `coverImage` and describe it in `coverAlt`. Older extensionless filenames default to `.jpg`, and missing cover descriptions fall back to the title. Omit both fields for a text-only header.
+- **`title`, `date` and `excerpt`** are required. The title and excerpt are also what search results and link previews show, so write the excerpt as complete sentences.
+- **`readingTime`** is optional and written by hand.
+- **`coverImage`** is optional: a filename in `public/blog/`. The homepage crops it to 4:3. Describe it in `coverAlt`.
+- **Photos inside a post** also go in `public/blog/`. Link them as `/blog/<file>`, each in its own paragraph, with a description between the brackets.
 
-Add as many inline photos as you like, with or without a cover. Put each in its own paragraph using a `/blog/` URL. Write descriptive alt text between the brackets; leave it empty only for decorative images.
+The homepage, sitemap and share image pick up the new post on the next build.
+
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `lib/site.ts` | Site URL, title, description and profile details for search engines |
+| `lib/content.ts` | Reads and sorts the Markdown posts |
+| `lib/og.tsx` | Layout of the share images |
+| `app/layout.tsx` | Header and default metadata |
+| `app/page.tsx` | Homepage and footer |
+| `app/globals.css` | Colours, type and article styles |
+| `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png` | Browser and phone icons |
+| `public/avatar-pixel.png`, `assets/og-avatar.png` | Portrait in the header and in the share images |

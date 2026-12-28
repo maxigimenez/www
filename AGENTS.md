@@ -1,3 +1,26 @@
+# Working on this repo
+
+Personal blog at https://www.maxigimenez.xyz. Next.js App Router, React, Tailwind CSS 4, Markdown posts. Read `README.md` for setup, the post format and where things are.
+
+## Checks
+
+Run `pnpm lint`, `pnpm typecheck` and `pnpm build` before finishing a change. There is no test suite, so check visual changes in a browser at desktop and phone widths.
+
+## Conventions
+
+- Every page is generated at build time. Keep it that way unless asked.
+- Posts are the author’s writing. Don’t reword them beyond what was asked, and don’t rename published files, because the filename is the URL.
+- Site-wide details belong in `lib/site.ts`. Don’t repeat the URL, name or description elsewhere.
+- A page that sets `openGraph` replaces the whole object from `app/layout.tsx`, so repeat `siteName`, `locale` and `type`. Also set `alternates.canonical`.
+- External links use `target="_blank" rel="noopener"`. `MarkdownLink` in `app/blog/[slug]/page.tsx` does this for links in posts.
+- Theme values live in `@theme` in `app/globals.css`. There is no `tailwind.config`.
+- The site is light only and uses system Helvetica. Inter in `assets/` is only for share images.
+- Keep dependencies few, and pin exact versions (`.npmrc` does this).
+- TypeScript stays on 6 until `typescript-eslint` supports 7.
+- `next-env.d.ts` changes between `next dev` and `next build`. Don’t commit that change on its own.
+
+The sections below are written by `next dev`. Leave them as they are.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
