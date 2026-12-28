@@ -1,22 +1,16 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", system-ui, sans-serif;
+  --color-background: hsl(45 20% 98%);
+  --color-foreground: hsl(0 0% 8%);
+  --color-primary-hover: hsl(0 0% 35%);
+  --color-muted-foreground: hsl(0 0% 35%);
+  --color-card: hsl(0 0% 93%);
+  --color-border: hsl(0 0% 78%);
+}
 
 @layer base {
-  :root {
-    --background: 45 20% 98%;
-    --foreground: 0 0% 8%;
-    --primary: var(--foreground);
-    --primary-hover: 0 0% 35%;
-    --primary-active: 0 0% 0%;
-    --primary-foreground: var(--background);
-    --secondary: 0 0% 93%;
-    --card: var(--secondary);
-    --muted-foreground: 0 0% 35%;
-    --border: 0 0% 78%;
-    --ring: var(--foreground);
-  }
-
   * { @apply border-border; }
   body { @apply bg-background text-foreground; }
   h1, h2, h3 { @apply font-semibold tracking-tight; }
@@ -26,6 +20,10 @@
 }
 
 @layer components {
+  .page {
+    @apply mx-auto max-w-[976px] px-6;
+  }
+
   .kicker {
     @apply font-sans text-xs font-semibold tracking-[0.16em] uppercase;
   }

@@ -9,7 +9,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="text-sm text-primary hover:text-primary-hover active:text-primary-active transition-colors"
+        className="ink-link text-sm"
       >
         ← back to reality
       </Link>

@@ -37,6 +37,10 @@ function MarkdownLink({ href, title, children }: React.ComponentProps<'a'>) {
   return <a href={href} title={title} {...(external && { target: '_blank', rel: 'noopener' })}>{children}</a>;
 }
 
+function MarkdownImage({ src, alt, title }: React.ComponentProps<'img'>) {
+  return <img src={src} alt={alt} title={title} loading="lazy" />;
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
@@ -63,7 +67,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
       </header>
       <div className="prose-custom">
-        <ReactMarkdown components={{ a: MarkdownLink }}>{post.content}</ReactMarkdown>
+        <ReactMarkdown components={{ a: MarkdownLink, img: MarkdownImage }}>{post.content}</ReactMarkdown>
       </div>
       <footer className="mx-auto max-w-[42rem] mt-12 pt-6 border-t">
         <Link href="/" className="ink-link text-sm">← All posts</Link>

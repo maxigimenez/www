@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="container font-sans antialiased">
+      <body className="page font-sans antialiased">
         <header className="pt-6 sm:pt-10">
           <Link href="/" className="inline-block">
             <img src="/avatar-pixel.png" alt="Maxi Gimenez, home" width={96} height={96} />

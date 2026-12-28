@@ -16,7 +16,7 @@ For a production preview:
 
 ```sh
 pnpm build
-pnpm exec tsc --noEmit --incremental false
+pnpm typecheck
 pnpm lint
 pnpm start --hostname 127.0.0.1
 ```

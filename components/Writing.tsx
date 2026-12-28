@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { BlogPost } from '@/lib/content';
 
@@ -24,7 +25,14 @@ export function PostList({ posts }: { posts: BlogPost[] }) {
           <p className="text-base sm:text-lg text-muted-foreground">{post.excerpt}</p>
         </div>
         {post.coverImage && (
-          <img className="w-full sm:w-48 h-auto" src={post.coverImage} alt={post.coverAlt} />
+          <Image
+            className="w-full sm:w-48 h-auto aspect-4/3 object-cover"
+            src={post.coverImage}
+            alt={post.coverAlt}
+            width={768}
+            height={576}
+            sizes="(min-width: 640px) 192px, 100vw"
+          />
         )}
       </Link>
     </article>

@@ -1,14 +1,15 @@
 ---
 title: 'Why Every Startup Should Build a Component Library'
 date: '2020-07-06'
-excerpt: 'Over a year ago, I attended the NgVikings Conference and was particularly inspired by a talk on component libraries. Within minutes...'
+excerpt: 'Over a year ago, I attended the NgVikings Conference and was particularly inspired by a talk on component libraries. Within minutes, I realized how transformative such a system could be for our team.'
 readingTime: '5 min read'
 coverImage: 'photo-1560961911-a21c4f35443f'
+coverAlt: 'A pile of orange plastic bricks'
 ---
 
 Over a year ago, I attended the NgVikings Conference and was particularly inspired by a [talk](https://www.youtube.com/watch?v=QtZMTRq9Ly4) on component libraries. Within minutes, I realized how transformative such a system could be for our team.
 
-As a developer, I've always valued **reusability—crafting** code that's sustainable and adaptable across various implementations. Establishing a component library was a natural progression of this philosophy.
+As a developer, I've always valued **reusability**—crafting code that's sustainable and adaptable across various implementations. Establishing a component library was a natural progression of this philosophy.
 
 Initially, I was apprehensive. Our team was small, juggling multiple responsibilities, and dedicating time to develop a component library seemed daunting. We anticipated working on it during spare moments between tasks. Nevertheless, we decided to proceed. A year later, I can confidently say it was one of our best decisions.
 
@@ -24,7 +25,7 @@ Even if you're a small team or at an early project stage, I encourage you to tak
 - **Prioritize Testing**: Aim for high test coverage; these components form the foundation of your product.
 - **Iterative Development**: For complex components, start with a basic version and iterate to add functionality over time.
 - **Invest in Documentation**: Comprehensive documentation is as crucial as testing; it supports scalability and team onboarding.
-- **Leverage Existing Solutions**: Don't reinvent the wheel. Utilize existing components and extend them to suit your needs
+- **Leverage Existing Solutions**: Don't reinvent the wheel. Utilize existing components and extend them to suit your needs.
 
 ## Tools and resources we found valuable
 
