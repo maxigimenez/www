@@ -4,6 +4,7 @@ date: '2026-03-05'
 excerpt: 'I wanted a reliable way to turn tickets into real progress without losing control. Parallax is the local AI orchestrator I built to go from plan to code to review, fast.'
 readingTime: '7 min read'
 coverImage: 'parallax-ai'
+coverAlt: 'Parallax’s dark interface with two side-by-side panels'
 ---
 
 I’ve been chasing a very specific feeling lately: opening a side project at night and actually shipping meaningful work before I run out of time or energy.

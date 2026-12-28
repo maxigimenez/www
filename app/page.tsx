@@ -1,50 +1,60 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getBlogPosts } from '@/lib/content';
+import { JsonLd } from '@/components/JsonLd';
+import { PostList, PostMeta } from '@/components/Writing';
+import { person, site } from '@/lib/site';
 
-export default function Index() {
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_US', url: '/' },
+};
+
+export default async function Index() {
+  const [latest, ...earlier] = await getBlogPosts();
+
   return (
-    <div>
-      <h1 className="text-2xl mb-6 font-semibold">Maxi Gimenez</h1>
-      <p className="font-serif text-lg leading-relaxed text-foreground mb-4">
-        I build tools, lead teams, and write about the craft of software engineering.
-      </p>
-      <p className="font-serif text-base leading-relaxed text-muted-foreground mb-8">
-        Currently focused on growing engineering teams and shipping side projects in the margins.
-        When I'm not at a screen, I'm probably wild camping somewhere, shuffling Magic the gathering cards, or being ignored by my cat Annu.
-      </p>
-
-      <div className="flex flex-col gap-3">
-        <Link
-          href="/projects"
-          className="font-mono text-sm text-primary hover:text-primary-hover active:text-primary-active transition-colors inline-flex items-center gap-2 group"
-        >
-          → side projects
-        </Link>
-        <Link
-          href="/blog"
-          className="font-mono text-sm text-primary hover:text-primary-hover active:text-primary-active transition-colors inline-flex items-center gap-2 group"
-        >
-          → blog
-        </Link>
-        <Link
-          href="/timeline"
-          className="font-mono text-sm text-primary hover:text-primary-hover active:text-primary-active transition-colors inline-flex items-center gap-2 group"
-        >
-          → timeline
-        </Link>
-      </div>
-
-      <div className="mt-16 pt-8 border-t border-border">
-        <p className="font-serif text-sm text-muted-foreground leading-relaxed">
-          Like building things or want to talk tech?{' '}
-          <a
-            href="mailto:gimenez.maxi@gmail.com"
-            className="text-primary hover:text-primary-hover active:text-primary-active transition-colors underline underline-offset-2 decoration-primary/40 hover:decoration-primary-hover active:decoration-primary-active"
-          >
-            Let's grab a coffee
+    <>
+      <JsonLd
+        data={{
+          '@graph': [
+            { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, description: site.description, publisher: { '@id': person['@id'] } },
+            person,
+          ],
+        }}
+      />
+      {latest && (
+        <article className="mb-12 sm:mb-16">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+            <span className="kicker">Latest writing</span>
+            <span className="hidden sm:block w-12 border-t border-foreground" />
+            <PostMeta post={latest} />
+          </div>
+          <h1 className="headline my-6">
+            <Link href={`/blog/${latest.slug}`} className="hover:text-primary-hover">{latest.title}</Link>
+          </h1>
+          <p className="max-w-2xl text-lg sm:text-xl leading-relaxed sm:leading-relaxed text-neutral-700">
+            {latest.excerpt}
+          </p>
+          <Link className="ink-link inline-block mt-7 text-sm font-medium" href={`/blog/${latest.slug}`}>
+            Read the article →
+          </Link>
+        </article>
+      )}
+      <PostList posts={earlier} />
+      <footer className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-t border-foreground mt-6 pt-8">
+        <p>
+          Engineering Manager at{' '}
+          <a className="group whitespace-nowrap font-medium" href="https://currents.dev" target="_blank" rel="noopener">
+            <img src="/currents.svg" alt="" width={18} height={18} className="inline-block align-[-0.2em] mr-1.5" />
+            <span className="ink-link group-hover:decoration-foreground">@Currents</span>
           </a>
-          .
         </p>
-      </div>
-    </div>
+        <nav aria-label="Profiles" className="flex gap-5">
+          <a className="ink-link" href="https://github.com/maxigimenez" target="_blank" rel="noopener">GitHub</a>
+          <a className="ink-link" href="https://linkedin.com/in/maxigimenez" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </footer>
+    </>
   );
 }

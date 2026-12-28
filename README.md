@@ -1,79 +1,53 @@
-# Engineering Log 🚀
+# Maxi Gimenez’s blog
 
-Hola 👋! I'm **Maxi**, an engineering manager from 🇦🇷 living in 🇮🇪. This project is my personal portfolio, blog, and development timeline, built with Next.js and automated with AI.
+The homepage is the complete index, newest post first, with a one-line role and profile links below. `/blog` permanently redirects to `/`. Each article keeps its `/blog/<slug>` URL. The layout uses sans-serif type and full-color photos.
 
-👨‍💻 Developer - ✈️ Traveler - 🚀 Maker - 👨‍🍳 Chef Enthusiast - 🐶 Pet lover
+## Run locally
 
----
+Use Node from `.nvmrc` and the pnpm version pinned in `package.json`.
 
-## 🛠️ Tech Stack
-
-- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Package Manager:** [pnpm](https://pnpm.io/)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) with [shadcn/ui](https://ui.shadcn.com/)
-- **Content:** Markdown parsed with `gray-matter` and rendered with `react-markdown`
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Typography:** [@tailwindcss/typography](https://tailwindcss.com/docs/typography-plugin)
-
-## ✨ Key Features
-
-- **Timeline:** A daily automated update log of my engineering activities.
-- **Projects:** Showcase of my work with tech stacks and links.
-- **Blog:** Markdown-based blog posts with reading time and images.
-- **Automation:** GitHub Action that summarizes daily commits using Gemini AI.
-- **Modern UI:** Clean, responsive design inspired by high-end developer tools.
-
-## 📂 Project Structure
-
-- `app/`: Next.js App Router pages and layouts.
-- `components/`: Reusable UI components (including `shadcn/ui`).
-- `content/`: Markdown files for blog posts, projects, and timeline updates.
-  - `blog/`: Articles and blog content.
-  - `projects/`: Project showcases.
-  - `updates/`: Daily timeline updates.
-- `lib/`: Utility functions and markdown parsers.
-- `scripts/`: Automation scripts for content generation.
-- `public/`: Static assets and blog images.
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js (v18+)
-- pnpm
-
-### Installation
-
-```bash
-pnpm install
+```sh
+nvm use
+pnpm install --frozen-lockfile
+pnpm dev --hostname 127.0.0.1
 ```
 
-### Local Development
+For a production preview:
 
-```bash
-pnpm dev
-```
-
-### Build for Production
-
-```bash
+```sh
 pnpm build
-pnpm start
+pnpm typecheck
+pnpm lint
+pnpm start --hostname 127.0.0.1
 ```
 
-## 🤖 Daily Timeline Automation
+## Search and sharing
 
-This project features a fully automated timeline update system:
-1.  **GitHub Action:** Runs daily at 20:00 UTC (`.github/workflows/daily-timeline-update.yml`).
-2.  **AI Summary:** Uses Gemini AI to summarize the day's git commits.
-3.  **Content Creation:** Automatically generates a new markdown entry in `content/updates/`.
+The site URL, title and description live in `lib/site.ts`. Page metadata, share images, `sitemap.xml` and `robots.txt` are generated at build time, so new posts are included automatically. Share images are drawn in `lib/og.tsx`. A post’s `title` and `excerpt` become its search title and description.
 
-## 📄 License
+## Publish a post
 
-This project is personal and for portfolio purposes.
+Add `content/blog/<slug>.md`. Keep the filename stable so existing links continue to work. Next.js builds the pages from Markdown using `gray-matter` and `react-markdown`.
 
+```md
+---
+title: 'A weekend on the trail'
+date: '2026-03-05'
+excerpt: 'A short walk above the lake.'
+readingTime: '3 min read'
+coverImage: lake.jpg
+coverAlt: 'Morning fog over the lake'
 ---
 
-## Connect with me
-- **LinkedIn:** [maxigimenez](https://www.linkedin.com/in/maxigimenez/)
+We set out before sunrise.
+
+![A tent by the lake at dawn](/blog/camp.jpg)
+
+By noon the fog had lifted.
+
+![The trail winding up the ridge](/blog/trail.webp)
+```
+
+Put image files in `public/blog/`. For a cover, use its filename in `coverImage` and describe it in `coverAlt`. Older extensionless filenames default to `.jpg`, and missing cover descriptions fall back to the title. Omit both fields for a text-only header.
+
+Add as many inline photos as you like, with or without a cover. Put each in its own paragraph using a `/blog/` URL. Write descriptive alt text between the brackets; leave it empty only for decorative images.

@@ -1,126 +1,59 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: 220 15% 8%;
-    --foreground: 40 15% 90%;
-
-    --card: 220 15% 11%;
-    --card-foreground: 40 15% 90%;
-
-    --popover: 220 15% 8%;
-    --popover-foreground: 40 15% 90%;
-
-    --primary: 114 100% 54%;
-    --primary-hover: 114 100% 62%;
-    --primary-active: 114 100% 46%;
-    --primary-foreground: 220 15% 8%;
-
-    --secondary: 220 12% 15%;
-    --secondary-foreground: 40 15% 85%;
-
-    --muted: 220 12% 18%;
-    --muted-foreground: 220 10% 55%;
-
-    --accent: 114 38% 17%;
-    --accent-foreground: 114 95% 74%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 220 12% 18%;
-    --input: 220 12% 18%;
-    --ring: 114 100% 54%;
-
-    --radius: 0.375rem;
-
-    --sidebar-background: 220 15% 8%;
-    --sidebar-foreground: 40 15% 90%;
-    --sidebar-primary: 114 100% 54%;
-    --sidebar-primary-foreground: 220 15% 8%;
-    --sidebar-accent: 114 38% 17%;
-    --sidebar-accent-foreground: 114 95% 74%;
-    --sidebar-border: 220 12% 18%;
-    --sidebar-ring: 114 100% 54%;
-  }
+@theme {
+  --font-sans: "Helvetica Neue", system-ui, sans-serif;
+  --color-background: hsl(45 20% 98%);
+  --color-foreground: hsl(0 0% 8%);
+  --color-primary-hover: hsl(0 0% 35%);
+  --color-muted-foreground: hsl(0 0% 35%);
+  --color-card: hsl(0 0% 93%);
+  --color-border: hsl(0 0% 78%);
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground antialiased;
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-mono), monospace;
-    @apply font-semibold tracking-tight;
-  }
-
-  code, pre {
-    font-family: var(--font-mono), monospace;
-  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+  h1, h2, h3 { @apply font-semibold tracking-tight; }
+  pre, code, kbd, samp { font-family: inherit; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-foreground; }
+  ::selection { @apply bg-foreground text-background; }
 }
 
 @layer components {
+  .page {
+    @apply mx-auto max-w-[976px] px-6;
+  }
+
+  .kicker {
+    @apply font-sans text-xs font-semibold tracking-[0.16em] uppercase;
+  }
+
+  .headline {
+    font-size: clamp(2.125rem, 6.2vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .ink-link, .prose-custom a {
+    @apply underline underline-offset-4 decoration-1 decoration-foreground/50 hover:decoration-foreground;
+  }
+
   .prose-custom {
-    font-family: var(--font-lora), Georgia, serif;
-    @apply text-foreground leading-relaxed;
+    @apply max-w-[42rem] mx-auto text-lg sm:text-[1.1875rem] leading-relaxed sm:leading-relaxed;
+    overflow-wrap: anywhere;
   }
 
-  .prose-custom h1,
-  .prose-custom h2,
-  .prose-custom h3 {
-    font-family: var(--font-mono), monospace;
-    @apply text-foreground font-semibold tracking-tight;
-  }
-
-  .prose-custom h1 { @apply text-2xl mb-6 mt-10; }
-  .prose-custom h2 { @apply text-xl mb-4 mt-8; }
-  .prose-custom h3 { @apply text-lg mb-3 mt-6; }
-
-  .prose-custom p {
-    @apply mb-4 text-base leading-7;
-  }
-
-  .prose-custom a {
-    @apply text-primary underline underline-offset-2 decoration-primary/40 hover:text-primary-hover hover:decoration-primary-hover active:text-primary-active active:decoration-primary-active transition-colors;
-  }
-
-  .prose-custom ul, .prose-custom ol {
-    @apply mb-4 pl-6;
-  }
-
-  .prose-custom li {
-    @apply mb-1;
-  }
-
-  .prose-custom blockquote {
-    @apply border-l-2 border-primary/30 pl-4 italic text-muted-foreground my-4;
-  }
-
-  .prose-custom pre {
-    @apply bg-card border border-border rounded-md p-4 overflow-x-auto my-6 text-sm;
-  }
-
-  .prose-custom code {
-    @apply bg-card border border-border rounded px-1.5 py-0.5 text-sm;
-  }
-
-  .prose-custom pre code {
-    @apply bg-transparent border-0 p-0 rounded-none;
-  }
-
-  .prose-custom img {
-    @apply rounded-md my-6;
-  }
-
-  .prose-custom hr {
-    @apply border-border my-8;
-  }
+  .prose-custom > * + * { margin-top: 1.25em; }
+  .prose-custom :is(h1, h2, h3) { @apply mt-12 text-3xl font-bold text-balance; }
+  .prose-custom h3 { @apply text-2xl; }
+  .prose-custom :is(h1, h2, h3) + * { @apply mt-4; }
+  .prose-custom ul { @apply list-disc pl-6; }
+  .prose-custom ol { @apply list-decimal pl-6; }
+  .prose-custom li + li { @apply mt-2; }
+  .prose-custom blockquote { @apply border-l-2 border-foreground pl-5 italic; }
+  .prose-custom pre { @apply overflow-x-auto bg-card p-5; }
+  .prose-custom code { @apply bg-card text-base; }
+  .prose-custom img { @apply block mx-auto my-8 max-w-full h-auto; }
 }
