@@ -6,41 +6,36 @@ const contentDirectory = path.join(process.cwd(), 'content');
 
 export async function getBlogPosts() {
   const blogDirectory = path.join(contentDirectory, 'blog');
-  const filenames = fs.readdirSync(blogDirectory);
+  const filenames = fs.readdirSync(blogDirectory).filter(name => name.endsWith('.md'));
 
   const posts = filenames.map((filename) => {
-    const filePath = path.join(blogDirectory, filename);
-    const fileContents = fs.readFileSync(filePath, 'utf8');
-    const { data, content } = matter(fileContents);
-    
-    return {
-      slug: filename.replace(/\.md$/, ''),
-      title: data.title,
-      date: data.date,
-      excerpt: data.excerpt,
-      readingTime: data.readingTime,
-      coverImage: data.coverImage,
-      content,
-    };
+    return readPost(filename.replace(/\.md$/, ''));
   });
 
-  return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+  return posts.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 
 export async function getBlogPostBySlug(slug: string) {
   const filePath = path.join(contentDirectory, 'blog', `${slug}.md`);
   if (!fs.existsSync(filePath)) return null;
   
-  const fileContents = fs.readFileSync(filePath, 'utf8');
-  const { data, content } = matter(fileContents);
+  return readPost(slug);
+}
+
+export type BlogPost = ReturnType<typeof readPost>;
+
+function readPost(slug: string) {
+  const { data, content } = matter.read(path.join(contentDirectory, 'blog', `${slug}.md`));
+  const cover = data.coverImage as string | undefined;
 
   return {
     slug,
     title: data.title,
-    date: data.date,
+    date: new Date(data.date).toISOString().slice(0, 10),
     excerpt: data.excerpt,
     readingTime: data.readingTime,
-    coverImage: data.coverImage,
+    coverImage: cover ? `/blog/${cover}${cover.includes('.') ? '' : '.jpg'}` : undefined,
+    coverAlt: data.coverAlt ?? data.title,
     content,
   };
 }

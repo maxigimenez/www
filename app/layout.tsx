@@ -1,48 +1,20 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Lora } from "next/font/google";
-import "@/app/globals.css";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-
-const inter = Inter({
-  subsets: ["latin"], 
-  weight: ["400", "500", "600"],
-  variable: "--font-inter" 
-});
-const jetbrainsMono = JetBrains_Mono({ 
-  subsets: ["latin"], 
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-mono" 
-});
-const lora = Lora({ 
-  subsets: ["latin"], 
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-lora" 
-});
+import type { Metadata } from 'next';
+import '@/app/globals.css';
+import { Navigation } from '@/components/Navigation';
+import { Footer } from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: "maxi gimenez",
-  description: "Engineering Manager & Team Lead. I build tools, lead teams, and write about the craft of software engineering.",
+  title: 'Maxi Gimenez',
+  description: 'Engineering Manager & Team Lead. I build tools, lead teams, and write about the craft of software engineering.',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.variable} ${jetbrainsMono.variable} ${lora.variable} font-sans antialiased`}>
-        <div className="min-h-screen flex flex-col">
-          <Navigation />
-          <main className="flex-1">
-            <div className="container py-12 md:py-16">
-              {children}
-            </div>
-          </main>
-          <Footer />
-        </div>
+    <html lang="en">
+      <body className="min-h-screen flex flex-col font-sans antialiased">
+        <Navigation />
+        <main className="container flex-1 py-10 md:py-16">{children}</main>
+        <Footer />
       </body>
     </html>
   );

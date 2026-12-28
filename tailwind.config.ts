@@ -9,14 +9,14 @@ export default {
       center: true,
       padding: "1.5rem",
       screens: {
-        "2xl": "720px",
+        "2xl": "976px",
       },
     },
     extend: {
       fontFamily: {
-        mono: ['"JetBrains Mono"', 'monospace'],
-        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['"Lora"', 'Georgia', 'serif'],
+        mono: ['ui-monospace', 'Menlo', 'monospace'],
+        sans: ['system-ui', 'sans-serif'],
+        serif: ['Georgia', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -62,6 +62,34 @@ pnpm build
 pnpm start
 ```
 
+## Blog photos
+
+Put photos in `public/blog/`. For a main photo add these optional fields
+inside the post’s existing frontmatter in `content/blog/<slug>.md`:
+
+```yaml
+coverImage: parallax-ai.jpg
+coverAlt: 'Parallax’s dark interface with two side-by-side panels'
+```
+
+Use the filename only. Older names without an extension still default to
+`.jpg`. Omit both fields for a text-only header. Describe the image in
+`coverAlt` (the title is the fallback for older posts).
+
+In the Markdown body, put each photo in its own paragraph wherever it
+belongs. Repeat as needed, with or without a cover:
+
+```md
+![A tent by the lake at dawn](/blog/camp.jpg)
+
+By noon the fog had lifted.
+
+![The trail winding up the ridge](/blog/trail.webp)
+```
+
+Use descriptive alt text between the brackets; leave it empty only for
+decorative images. Use `/blog/` URLs, not filesystem paths.
+
 ## 🤖 Daily Timeline Automation
 
 This project features a fully automated timeline update system:

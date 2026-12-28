@@ -4,33 +4,29 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const navLinks = [
-  { href: '/', label: 'home' },
-  { href: '/projects', label: 'projects' },
-  { href: '/blog', label: 'blog' },
-  { href: '/timeline', label: 'timeline' },
+  { href: '/', label: 'Home' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/timeline', label: 'Timeline' },
 ];
 
 export function Navigation() {
   const pathname = usePathname();
-
   return (
-    <header className="border-b border-border">
-      <div className="container py-5 flex items-center justify-between">
-        <Link href="/" className="hidden lg:block font-mono text-sm font-semibold text-foreground hover:text-primary-hover active:text-primary-active transition-colors">
-          maxi gimenez
+    <header className="container">
+      <div className="border-b border-foreground py-5 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <Link href="/" className="font-serif text-3xl tracking-tighter font-bold italic">
+          Maxi Gimenez
         </Link>
-        <nav className="flex items-center gap-6">
-          {navLinks.map((link) => (
+        <nav className="flex justify-between gap-3 sm:gap-8 text-sm">
+          {navLinks.map(({ href, label }) => (
             <Link
-              key={link.href}
-              href={link.href}
-              className={`font-mono text-sm transition-colors ${
-                pathname === link.href
-                  ? 'text-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
+              key={href}
+              href={href}
+              aria-current={pathname === href ? 'page' : pathname.startsWith(`${href}/`) ? 'location' : undefined}
+              className="py-1 underline-offset-8 hover:underline aria-[current]:underline"
             >
-              {link.label}
+              {label}
             </Link>
           ))}
         </nav>

@@ -4,8 +4,8 @@ const statusColors: Record<string, string> = {
   active: 'text-primary',
   shipped: 'text-foreground',
   paused: 'text-muted-foreground',
-  exit: 'text-red-500',
-  shutdown: 'text-yellow-500',
+  exit: 'text-muted-foreground',
+  shutdown: 'text-muted-foreground',
 };
 
 export default async function ProjectsPage() {
