@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/content';
 
 export function PostMeta({ post }: { post: BlogPost }) {
   return (
-    <p className="font-mono text-xs text-muted-foreground">
+    <p className="text-sm text-muted-foreground">
       <time dateTime={post.date}>
         {new Date(post.date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
       </time>
@@ -21,10 +21,10 @@ export function PostList({ posts }: { posts: BlogPost[] }) {
           <h2 className="my-3 text-3xl sm:text-4xl text-balance group-hover:underline decoration-1 underline-offset-4">
             {post.title}
           </h2>
-          <p className="font-serif text-lg text-muted-foreground">{post.excerpt}</p>
+          <p className="text-base sm:text-lg text-muted-foreground">{post.excerpt}</p>
         </div>
         {post.coverImage && (
-          <img className="w-full sm:w-48 h-auto grayscale" src={post.coverImage} alt={post.coverAlt} />
+          <img className="w-full sm:w-48 h-auto" src={post.coverImage} alt={post.coverAlt} />
         )}
       </Link>
     </article>

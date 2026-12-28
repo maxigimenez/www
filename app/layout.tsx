@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import '@/app/globals.css';
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Maxi Gimenez',
@@ -11,10 +10,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col font-sans antialiased">
-        <Navigation />
-        <main className="container flex-1 py-10 md:py-16">{children}</main>
-        <Footer />
+      <body className="container font-sans antialiased">
+        <header className="border-b border-foreground py-5 sm:py-7">
+          <Link href="/" className="text-xl sm:text-2xl tracking-tighter font-bold">Maxi Gimenez</Link>
+        </header>
+        <main className="py-10 md:py-16">{children}</main>
       </body>
     </html>
   );

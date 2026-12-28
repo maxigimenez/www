@@ -14,9 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        mono: ['ui-monospace', 'Menlo', 'monospace'],
-        sans: ['system-ui', 'sans-serif'],
-        serif: ['Georgia', 'serif'],
+        sans: ['"Helvetica Neue"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

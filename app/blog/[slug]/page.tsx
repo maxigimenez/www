@@ -20,14 +20,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <PostMeta post={post} />
         <h1 className="headline mt-5">{post.title}</h1>
         {post.coverImage && (
-          <img src={post.coverImage} alt={post.coverAlt} className="mx-auto mt-8 sm:mt-10 w-full max-w-[44rem] h-auto grayscale" />
+          <img src={post.coverImage} alt={post.coverAlt} className="mx-auto mt-8 sm:mt-10 w-full max-w-[44rem] h-auto" />
         )}
       </header>
       <div className="prose-custom">
         <ReactMarkdown>{post.content}</ReactMarkdown>
       </div>
       <footer className="mx-auto max-w-[42rem] mt-12 pt-6 border-t">
-        <Link href="/blog" className="ink-link text-sm">← Back to blog</Link>
+        <Link href="/" className="ink-link text-sm">← All posts</Link>
       </footer>
     </article>
   );

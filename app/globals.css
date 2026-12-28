@@ -19,7 +19,8 @@
 
   * { @apply border-border; }
   body { @apply bg-background text-foreground; }
-  h1, h2, h3 { @apply font-serif tracking-tight; }
+  h1, h2, h3 { @apply font-semibold tracking-tight; }
+  pre, code, kbd, samp { font-family: inherit; }
   :focus-visible { @apply outline-2 outline-offset-4 outline-foreground; }
   ::selection { @apply bg-foreground text-background; }
 }
@@ -30,9 +31,9 @@
   }
 
   .headline {
-    font-size: clamp(2.25rem, 6.5vw, 4.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.045em;
+    font-size: clamp(2.125rem, 6.2vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
@@ -42,7 +43,7 @@
   }
 
   .prose-custom {
-    @apply max-w-[42rem] mx-auto font-serif text-lg sm:text-xl leading-relaxed sm:leading-relaxed;
+    @apply max-w-[42rem] mx-auto text-lg sm:text-[1.1875rem] leading-relaxed sm:leading-relaxed;
     overflow-wrap: anywhere;
   }
 
