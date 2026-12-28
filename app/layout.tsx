@@ -1,20 +1,27 @@
 import type { Metadata } from 'next';
 import '@/app/globals.css';
 import Link from 'next/link';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Maxi Gimenez',
-  description: 'Engineering Manager & Team Lead. I build tools, lead teams, and write about the craft of software engineering.',
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_US' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className="container font-sans antialiased">
-        <header className="border-b border-foreground py-5 sm:py-7">
-          <Link href="/" className="text-xl sm:text-2xl tracking-tighter font-bold">Maxi Gimenez</Link>
+        <header className="pt-6 sm:pt-10">
+          <Link href="/" className="inline-block">
+            <img src="/avatar-pixel.png" alt="Maxi Gimenez, home" width={96} height={96} />
+          </Link>
         </header>
-        <main className="py-10 md:py-16">{children}</main>
+        <main className="py-10 md:py-12">{children}</main>
       </body>
     </html>
   );

@@ -1,5 +1,8 @@
+import type { Metadata } from 'next';
 import { getBlogPostBySlug, getBlogPosts } from '@/lib/content';
+import { JsonLd } from '@/components/JsonLd';
 import { PostMeta } from '@/components/Writing';
+import { person, site } from '@/lib/site';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
@@ -9,6 +12,26 @@ export async function generateStaticParams() {
   return posts.map(({ slug }) => ({ slug }));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const post = await getBlogPostBySlug((await params).slug);
+  if (!post) return {};
+
+  const url = `/blog/${post.slug}`;
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      siteName: site.name,
+      locale: 'en_US',
+      url,
+      publishedTime: post.date,
+      authors: [site.url],
+    },
+  };
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
@@ -16,6 +39,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <article>
+      <JsonLd
+        data={{
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.date,
+          image: `${site.url}${post.coverImage ?? '/avatar-pixel.png'}`,
+          mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+          author: person,
+        }}
+      />
       <header className="mb-10 sm:text-center">
         <PostMeta post={post} />
         <h1 className="headline mt-5">{post.title}</h1>

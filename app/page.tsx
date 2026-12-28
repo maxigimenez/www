@@ -1,12 +1,28 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getBlogPosts } from '@/lib/content';
+import { JsonLd } from '@/components/JsonLd';
 import { PostList, PostMeta } from '@/components/Writing';
+import { person, site } from '@/lib/site';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_US', url: '/' },
+};
 
 export default async function Index() {
   const [latest, ...earlier] = await getBlogPosts();
 
   return (
     <>
+      <JsonLd
+        data={{
+          '@graph': [
+            { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, description: site.description, publisher: { '@id': person['@id'] } },
+            person,
+          ],
+        }}
+      />
       {latest && (
         <article className="mb-12 sm:mb-16">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
@@ -26,15 +42,18 @@ export default async function Index() {
         </article>
       )}
       <PostList posts={earlier} />
-      <footer className="border-t border-foreground mt-6 pt-8">
-        <p className="max-w-2xl leading-relaxed">
-          I’m Maxi, an engineering manager from Argentina living in Ireland. I build tools, lead teams and write about the craft of software engineering.
+      <footer className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-t border-foreground mt-6 pt-8">
+        <p>
+          Engineering Manager at{' '}
+          <a className="group whitespace-nowrap font-medium" href="https://currents.dev">
+            <img src="/currents.svg" alt="" width={18} height={18} className="inline-block align-[-0.2em] mr-1.5" />
+            <span className="ink-link group-hover:decoration-foreground">@Currents</span>
+          </a>
         </p>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Find me on <a className="ink-link" href="https://github.com/maxigimenez">GitHub</a> or{' '}
-          <a className="ink-link" href="https://linkedin.com/in/maxigimenez">LinkedIn</a>, or{' '}
-          <a className="ink-link" href="mailto:gimenez.maxi@gmail.com">email me</a>.
-        </p>
+        <nav aria-label="Profiles" className="flex gap-5">
+          <a className="ink-link" href="https://github.com/maxigimenez">GitHub</a>
+          <a className="ink-link" href="https://linkedin.com/in/maxigimenez">LinkedIn</a>
+        </nav>
       </footer>
     </>
   );

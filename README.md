@@ -1,6 +1,6 @@
 # Maxi Gimenez’s blog
 
-The homepage is the complete index, newest post first, with a short bio below. `/blog` permanently redirects to `/`. Each article keeps its `/blog/<slug>` URL. The layout uses sans-serif type and full-color photos.
+The homepage is the complete index, newest post first, with a one-line role and profile links below. `/blog` permanently redirects to `/`. Each article keeps its `/blog/<slug>` URL. The layout uses sans-serif type and full-color photos.
 
 ## Run locally
 
@@ -20,6 +20,10 @@ pnpm exec tsc --noEmit --incremental false
 pnpm lint
 pnpm start --hostname 127.0.0.1
 ```
+
+## Search and sharing
+
+The site URL, title and description live in `lib/site.ts`. Page metadata, share images, `sitemap.xml` and `robots.txt` are generated at build time, so new posts are included automatically. Share images are drawn in `lib/og.tsx`. A post’s `title` and `excerpt` become its search title and description.
 
 ## Publish a post
 
