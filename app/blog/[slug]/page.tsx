@@ -32,6 +32,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+function MarkdownLink({ href, title, children }: React.ComponentProps<'a'>) {
+  const external = /^https?:\/\//.test(href ?? '') && !href.startsWith(site.url);
+  return <a href={href} title={title} {...(external && { target: '_blank', rel: 'noopener' })}>{children}</a>;
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
@@ -58,7 +63,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
       </header>
       <div className="prose-custom">
-        <ReactMarkdown>{post.content}</ReactMarkdown>
+        <ReactMarkdown components={{ a: MarkdownLink }}>{post.content}</ReactMarkdown>
       </div>
       <footer className="mx-auto max-w-[42rem] mt-12 pt-6 border-t">
         <Link href="/" className="ink-link text-sm">← All posts</Link>

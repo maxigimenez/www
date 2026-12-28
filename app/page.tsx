@@ -45,14 +45,14 @@ export default async function Index() {
       <footer className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-t border-foreground mt-6 pt-8">
         <p>
           Engineering Manager at{' '}
-          <a className="group whitespace-nowrap font-medium" href="https://currents.dev">
+          <a className="group whitespace-nowrap font-medium" href="https://currents.dev" target="_blank" rel="noopener">
             <img src="/currents.svg" alt="" width={18} height={18} className="inline-block align-[-0.2em] mr-1.5" />
             <span className="ink-link group-hover:decoration-foreground">@Currents</span>
           </a>
         </p>
         <nav aria-label="Profiles" className="flex gap-5">
-          <a className="ink-link" href="https://github.com/maxigimenez">GitHub</a>
-          <a className="ink-link" href="https://linkedin.com/in/maxigimenez">LinkedIn</a>
+          <a className="ink-link" href="https://github.com/maxigimenez" target="_blank" rel="noopener">GitHub</a>
+          <a className="ink-link" href="https://linkedin.com/in/maxigimenez" target="_blank" rel="noopener">LinkedIn</a>
         </nav>
       </footer>
     </>
