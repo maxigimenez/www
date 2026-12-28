@@ -64,3 +64,4 @@ The homepage, sitemap and share image pick up the new post on the next build.
 | `app/globals.css` | Colours, type and article styles |
 | `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png` | Browser and phone icons |
 | `public/avatar-pixel.png`, `assets/og-avatar.png` | Portrait in the header and in the share images |
+| `assets/portrait.svg`, `assets/portrait-icon.svg` | Editable drawings the portrait and icons are exported from |
