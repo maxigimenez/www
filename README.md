@@ -77,3 +77,5 @@ This project is personal and for portfolio purposes.
 
 ## Connect with me
 - **LinkedIn:** [maxigimenez](https://www.linkedin.com/in/maxigimenez/)
+
+<!-- Bob GitHub App access check -->
