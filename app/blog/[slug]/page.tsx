@@ -59,17 +59,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           author: person,
         }}
       />
-      <header className="mb-10 sm:text-center">
+      <header className="mb-6 sm:text-center">
         <PostMeta post={post} />
-        <h1 className="headline mt-5">{post.title}</h1>
+        <h1 className="headline mt-3">{post.title}</h1>
         {post.coverImage && (
-          <img src={post.coverImage} alt={post.coverAlt} className="mx-auto mt-8 sm:mt-10 w-full max-w-[44rem] h-auto" />
+          <img src={post.coverImage} alt={post.coverAlt} className="mx-auto mt-6 w-full max-w-[42rem] h-auto" />
         )}
       </header>
       <div className="prose-custom">
         <ReactMarkdown components={{ a: MarkdownLink, img: MarkdownImage }}>{post.content}</ReactMarkdown>
       </div>
-      <footer className="mx-auto max-w-[42rem] mt-12 pt-6 border-t">
+      <footer className="mx-auto max-w-[42rem] mt-8 pt-5 border-t">
         <Link href="/" className="ink-link text-sm">← All posts</Link>
       </footer>
     </article>
