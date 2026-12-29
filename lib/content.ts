@@ -32,6 +32,7 @@ function readPost(slug: string) {
     readingTime: data.readingTime,
     coverImage: cover ? `/blog/${cover}${cover.includes('.') ? '' : '.jpg'}` : undefined,
     coverAlt: data.coverAlt ?? data.title,
+    shareImage: data.shareImage as string | undefined,
     content,
   };
 }

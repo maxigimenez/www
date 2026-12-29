@@ -54,6 +54,7 @@ We set out before sunrise.
 - **`title`, `date` and `excerpt`** are required. The title and excerpt are also what search results and link previews show, so write the excerpt as complete sentences.
 - **`readingTime`** is optional and written by hand.
 - **`coverImage`** is optional: a path inside `public/blog/`, such as `my-post/cover.webp`. The homepage crops it to 4:3. Describe it in `coverAlt`.
+- **`shareImage`** is optional: a 580×630 JPEG inside `public/blog/` for the card shown when the post is shared. Without it, the card shows the portrait.
 - **Photos inside a post** also go in `public/blog/`. Link them as `/blog/<file>`, each in its own paragraph, with a description between the brackets.
 
 The homepage, sitemap and share image pick up the new post on the next build.
