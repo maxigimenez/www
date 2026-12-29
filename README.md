@@ -16,6 +16,12 @@ pnpm dev
 
 Then open http://localhost:3000.
 
+To open it from another device on the same network, use this computer’s local IP address:
+
+```sh
+DEV_ORIGIN=192.168.1.20 pnpm dev --hostname 0.0.0.0
+```
+
 Before opening a pull request:
 
 ```sh
@@ -47,10 +53,14 @@ We set out before sunrise.
 
 - **`title`, `date` and `excerpt`** are required. The title and excerpt are also what search results and link previews show, so write the excerpt as complete sentences.
 - **`readingTime`** is optional and written by hand.
-- **`coverImage`** is optional: a filename in `public/blog/`. The homepage crops it to 4:3. Describe it in `coverAlt`.
+- **`coverImage`** is optional: a path inside `public/blog/`, such as `my-post/cover.webp`. The homepage crops it to 4:3. Describe it in `coverAlt`.
 - **Photos inside a post** also go in `public/blog/`. Link them as `/blog/<file>`, each in its own paragraph, with a description between the brackets.
 
 The homepage, sitemap and share image pick up the new post on the next build.
+
+### Writing guidelines
+
+The tone, language and checklist for posts are in [`content/CLAUDE.md`](content/CLAUDE.md). Claude Code loads that file when it works on a post.
 
 ## Where things are
 

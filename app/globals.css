@@ -14,7 +14,6 @@
   * { @apply border-border; }
   body { @apply bg-background text-foreground; }
   h1, h2, h3 { @apply font-semibold tracking-tight; }
-  pre, code, kbd, samp { font-family: inherit; }
   :focus-visible { @apply outline-2 outline-offset-4 outline-foreground; }
   ::selection { @apply bg-foreground text-background; }
 }
@@ -41,19 +40,20 @@
   }
 
   .prose-custom {
-    @apply max-w-[42rem] mx-auto text-lg sm:text-[1.1875rem] leading-relaxed sm:leading-relaxed;
+    @apply max-w-[42rem] mx-auto text-[1.0625rem] sm:text-lg leading-normal sm:leading-normal;
     overflow-wrap: anywhere;
   }
 
-  .prose-custom > * + * { margin-top: 1.25em; }
-  .prose-custom :is(h1, h2, h3) { @apply mt-12 text-3xl font-bold text-balance; }
-  .prose-custom h3 { @apply text-2xl; }
-  .prose-custom :is(h1, h2, h3) + * { @apply mt-4; }
+  .prose-custom > * + * { margin-top: 0.75em; }
+  .prose-custom :is(h1, h2, h3) { @apply mt-7 text-[1.375rem] sm:text-2xl leading-tight font-bold text-balance; }
+  .prose-custom h3 { @apply mt-5 text-lg sm:text-xl; }
+  .prose-custom :is(h1, h2, h3) + * { @apply mt-1.5; }
   .prose-custom ul { @apply list-disc pl-6; }
   .prose-custom ol { @apply list-decimal pl-6; }
-  .prose-custom li + li { @apply mt-2; }
+  .prose-custom li + li { @apply mt-0.5; }
   .prose-custom blockquote { @apply border-l-2 border-foreground pl-5 italic; }
-  .prose-custom pre { @apply overflow-x-auto bg-card p-5; }
-  .prose-custom code { @apply bg-card text-base; }
-  .prose-custom img { @apply block mx-auto my-8 max-w-full h-auto; }
+  .prose-custom code { @apply bg-card rounded-sm px-1 py-0.5 font-mono text-[0.85em]; }
+  .prose-custom pre { @apply overflow-x-auto bg-card px-4 py-3 leading-normal; }
+  .prose-custom pre code { @apply p-0; }
+  .prose-custom img { @apply block mx-auto my-4 max-w-full h-auto; }
 }

@@ -9,6 +9,7 @@ Run `pnpm lint`, `pnpm typecheck` and `pnpm build` before finishing a change. Th
 ## Conventions
 
 - Every page is generated at build time. Keep it that way unless asked.
+- Before writing or editing a post, read `content/CLAUDE.md`.
 - Posts are the author’s writing. Don’t reword them beyond what was asked, and don’t rename published files, because the filename is the URL.
 - Site-wide details belong in `lib/site.ts`. Don’t repeat the URL, name or description elsewhere.
 - A page that sets `openGraph` replaces the whole object from `app/layout.tsx`, so repeat `siteName`, `locale` and `type`. Also set `alternates.canonical`.
