@@ -73,6 +73,5 @@ The tone, language and checklist for posts are in [`content/CLAUDE.md`](content/
 | `app/layout.tsx` | Header and default metadata |
 | `app/page.tsx` | Homepage and footer |
 | `app/globals.css` | Colours, type and article styles |
-| `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png` | Browser and phone icons |
-| `public/avatar-pixel.png`, `assets/og-avatar.png` | Portrait in the header and in the share images |
-| `assets/portrait.svg`, `assets/portrait-icon.svg` | Editable drawings the portrait and icons are exported from |
+| `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png` | Browser and phone icons, with the pixel cat from the retro console |
+| `public/avatar-pixel.png`, `assets/og-avatar.png` | Photo with a Game Boy filter, for the header and the share images |

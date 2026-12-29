@@ -1,7 +1,7 @@
 import { ogCard, ogSize } from '@/lib/og';
 import { site } from '@/lib/site';
 
-export const alt = 'Maxi Gimenez, with a pixel-art portrait in front of Mount Fuji';
+export const alt = 'Maxi Gimenez, in a pixelated Game Boy style photo';
 export const size = ogSize;
 export const contentType = 'image/png';
 
