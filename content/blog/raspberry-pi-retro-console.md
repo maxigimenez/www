@@ -11,7 +11,7 @@ I had a Raspberry Pi 4 Model B sitting in a drawer for years, doing nothing.
 
 This Christmas break I decided to turn it into a retro game console. I already had a 3D printer, a Bambu Lab P2S, and my girlfriend gave me two great gifts: tools for soldering, and metal inserts for my prints. With those I could make something more interesting than a plastic box.
 
-It took me two days. These are the steps, in case you also have an old Pi in a drawer.
+It took me two days, and I did a few things for the first time. This is how it went.
 
 ## What I used
 
@@ -22,7 +22,7 @@ It took me two days. These are the steps, in case you also have an old Pi in a d
 - M2.5 and M3 inserts, with their screws
 - About 70 g of PLA filament
 
-## 1. Design the case
+## The design
 
 I made the 3D models with Claude. I used Opus 5.6, because it’s better at creating 3D designs.
 
@@ -38,61 +38,56 @@ It has two parts. The Pi goes in the bottom. The fan and the button go in the li
 
 [![Drawing with the button, the lid, the Raspberry Pi and the bottom separated from each other](/blog/retro-console/exploded.svg)](/blog/retro-console/exploded.svg)
 
-## 2. Print a small test
+## A small test first
 
-Before the real case, I printed a small piece with holes of different sizes, to try the button, the LED and the inserts.
+I didn’t want to print the whole case and then find out that something didn’t fit. So I printed a small piece first, with holes of different sizes, and tried everything there.
 
 ![The white test piece, with the black button and the yellow LED in their holes](/blog/retro-console/fit-test.webp)
 
-These sizes worked for me: 16.2 mm for the button, 4.6 mm for the M3 inserts and 3.5 mm for the M2.5 ones. My first plan for the M2.5 was 3.3 mm, and it was too small.
+It was a good idea. The LED was a bit loose, so the final design got a holder for it.
 
-## 3. Add the inserts
+## My first inserts
 
-I set the iron to 210 °C, put the insert on the hole and let it go down slowly, almost without pushing.
+I used the same test piece to practise with the inserts. The first one went in well, and it was solid.
 
 ![The box of inserts, and the test piece with the first insert in place](/blog/retro-console/inserts.webp)
 
-## 4. Print the case
+The smaller ones didn’t fit in the 3.3 mm hole I had planned, but they did in the 3.5 mm one. Better to learn that on a test piece than on the real case.
 
-I printed the bottom first, to check that the Pi fits. It has four inserts, so the Pi is fixed with real screws.
+## Printing the case
+
+I printed the bottom first, and the Pi fitted on the first try. It’s fixed with four screws, thanks to the inserts.
 
 ![The Raspberry Pi inside the black bottom part](/blog/retro-console/pi-in-case.webp)
 
-The lid took an hour and a half, in two colours. No supports needed.
+The lid came next, in two colours. It took an hour and a half and it came out great, except for one of the thin strips between the USB ports, which broke.
 
-## 5. Solder the button and the LED
+## My first time soldering
 
-This was my first time soldering, with the iron at 350 °C. The button needs two cables. The LED needs two cables and the resistor, which goes on the long leg.
+I thought the button had screws for the cables. It didn’t, so it became my first soldering.
 
 ![Two small photos: the soldered button, and the LED with its resistor](/blog/retro-console/soldering.webp)
 
-It’s not pretty, but it works. I covered the metal with tape, and connected the cables with the Pi unplugged:
+Then I did the LED, which also needs a resistor. I had to stop for a moment when I saw that its two legs have different sizes. The long one is the positive.
 
-- **Button:** pins 5 and 6
-- **LED:** pin 11 for the long leg, pin 9 for the short one
+It’s not pretty, but it works.
 
-## 6. Turn them on
+## The button did nothing
 
-The button did nothing at first, because Batocera needs to know it’s there. I connected to the Pi with SSH and ran this:
+I turned on the Pi, Batocera started, and the button did nothing. The soldering was fine. It was only missing a setting:
 
 ```sh
 batocera-settings-set system.power.switch PIN56PUSH
 ```
 
-For the LED, I added this at the end of `/boot/config.txt`:
+The LED needed one too, in `/boot/config.txt`:
 
 ```ini
 [all]
 gpio=17=op,dh
 ```
 
-After a restart, the button turns the console on and off, and the LED shows when it’s on.
-
-## 7. Close the case
-
-The fan goes under the lid with four M3 × 16 screws and nuts, blowing air towards the Pi. The button has its own nut.
-
-Then I closed the case with two M3 × 20 screws from below.
+After that, the button turned the console on and off, and the LED followed. Then I put everything in the case and closed it.
 
 ## What’s next
 
