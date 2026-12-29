@@ -4,6 +4,7 @@ date: '2026-12-29'
 excerpt: 'My Raspberry Pi 4 was sitting in a drawer for years. Over the Christmas break I gave it a new life, with a 3D printed case, a real power button and my first soldering.'
 readingTime: '3 min read'
 coverImage: 'retro-console/cover.webp'
+shareImage: 'retro-console/share.jpg'
 coverAlt: 'The finished console on a table, with an orange lid, a fan, a black button and a pixel cat'
 ---
 

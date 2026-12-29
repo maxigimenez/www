@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     alternates: { canonical: url },
     openGraph: {
       type: 'article',
+      title: post.title,
       siteName: site.name,
       locale: 'en_US',
       url,
